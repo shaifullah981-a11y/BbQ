@@ -17,9 +17,9 @@ button{font:inherit;font-weight:800;border:0;border-radius:11px;padding:12px;bac
 .bar{height:11px;background:#000a;border-radius:9px;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ac77d,#f6c34f,#ef572d)}
 p{margin:9px 0;min-height:22px}
 .header-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.header-meta img{height:20px;display:block}
+#plays-count{font-size:13px;font-weight:800;background:#263322;color:#cfe8b8;padding:6px 10px;border-radius:9px;white-space:nowrap}
 </style></head><body>
-<main><header><h1>BBQ মাস্টার</h1><div class="header-meta"><a href="https://hits.seeyoufarm.com" target="_blank" rel="noopener"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fshaifullah981-a11y.github.io%2FBbQ%2F&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Plays&edge_flat=true" alt="Plays"></a><button id="full">⛶ ফুল স্ক্রিন</button></div></header>
+<main><header><h1>BBQ মাস্টার</h1><div class="header-meta"><span id="plays-count">Plays: ...</span><button id="full">⛶ ফুল স্ক্রিন</button></div></header>
 <div id="wrap"><div id="scene"></div><div id="toast" role="status"></div></div>
 <p id="msg"></p>
 তাপ<div class="bar"><i id="hb"></i></div>রান্না<div class="bar"><i id="cb"></i></div>
@@ -127,4 +127,11 @@ for(const p of fire){const u=p.userData,l=(t*1.5+u.o)%1;p.visible=on;p.position.
 for(const p of smoke){const u=p.userData,l=(t*.22+u.o)%1;p.visible=on&&V.heat>0;p.position.set(u.x*.8-l,.3+l*2.5,u.z-l);p.scale.setScalar(.4+l*1.2);p.material.opacity=Math.sin(l*Math.PI)*.22}
 R.render(sc,cam)})})();
 ui();
-</script></body></html>
+</script>
+<script>
+fetch("https://api.counterapi.dev/v1/shaifullah981-a11y-BbQ/plays/up")
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>{const el=$("plays-count");if(el&&typeof d.count==="number")el.textContent="Plays: "+d.count})
+  .catch(()=>{const el=$("plays-count");if(el)el.textContent="Plays: —"});
+</script>
+</body></html>
