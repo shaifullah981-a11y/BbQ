@@ -8,7 +8,7 @@
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:#141a12;color:#fff1df;font-family:system-ui,"Noto Sans Bengali",sans-serif}
-main{max-width:760px;margin:auto;padding:8px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:6px 0}
+main{max-width:760px;margin:auto;padding:8px}header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:22px;margin:6px 0}
 #wrap{position:relative}#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:90%;text-align:center;background:#fff1df;color:#241306;font-weight:800;border-radius:14px;padding:10px;pointer-events:none;opacity:0;transition:opacity .25s}#toast.on{opacity:1}
 #scene{height:50vh;min-height:320px;border-radius:14px;overflow:hidden;background:#33482a}#scene canvas{display:block;width:100%;height:100%}
 .full{position:fixed;inset:0;max-width:none;z-index:20;background:#141a12;overflow:auto;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -16,27 +16,15 @@ button{font:inherit;font-weight:800;border:0;border-radius:11px;padding:12px;bac
 #actions{display:flex;gap:8px;flex-wrap:wrap}#actions button{flex:1}
 .bar{height:11px;background:#000a;border-radius:9px;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ac77d,#f6c34f,#ef572d)}
 p{margin:9px 0;min-height:22px}
-#visits{font-size:12px;text-align:center;visibility:hidden}
+.header-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-meta img{height:20px;display:block}
 </style></head><body>
-<main><header><h1>BBQ মাস্টার</h1><div style="text-align:center;margin:12px 0;"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fshaifullah981-a11y.github.io%2FBbQ%2F&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Views&edge_flat=true" alt="Views"></div>🟢 <b></b><br><small>জন এখন খেলছে</small></div><button id="full">⛶ ফুল স্ক্রিন</button></header>
+<main><header><h1>BBQ মাস্টার</h1><div class="header-meta"><a href="https://hits.seeyoufarm.com" target="_blank" rel="noopener"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fshaifullah981-a11y.github.io%2FBbQ%2F&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Plays&edge_flat=true" alt="Plays"></a><button id="full">⛶ ফুল স্ক্রিন</button></div></header>
 <div id="wrap"><div id="scene"></div><div id="toast" role="status"></div></div>
 <p id="msg"></p>
 তাপ<div class="bar"><i id="hb"></i></div>রান্না<div class="bar"><i id="cb"></i></div>
 <div id="actions"></div><p id="best"></p></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-// ▼▼▼ Firebase থেকে পাওয়া config এখানে বসান ▼▼▼
-const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  appId: ""
-};
-// ▲▲▲ এই পর্যন্ত ▲▲▲
-</script>
 <script>
 const $=id=>document.getElementById(id);
 let S,best=0;try{best=+localStorage.best||0}catch(e){}
@@ -102,7 +90,6 @@ for(let i=0;i<900;i++){g.fillStyle=`rgba(${i%3?120:70},${i%3?55:30},10,${Math.ra
 if(char){g.strokeStyle="rgba(30,10,0,.75)";g.lineWidth=11;for(let x=-256;x<256;x+=58){g.beginPath();g.moveTo(x,0);g.lineTo(x+256,256);g.stroke()}}return new THREE.CanvasTexture(k)}
 const raw=paint(false),charred=paint(true);
 const skin=mat(0xf0b9a0,.5),bone=mat(0xf3e6cf,.5),spice=[0,1,2].map(()=>mat(0xb3240c,.8));skin.map=raw;
-// বাস্তবসম্মত পিস: লেগ, ব্রেস্ট, উইং
 function bumps(){const k=document.createElement("canvas");k.width=k.height=256;const g=k.getContext("2d");g.fillStyle="#777";g.fillRect(0,0,256,256);for(let i=0;i<2600;i++){g.fillStyle=i%2?"rgba(255,255,255,.35)":"rgba(0,0,0,.3)";g.beginPath();g.arc(Math.random()*256,Math.random()*256,.8+Math.random()*2.2,0,7);g.fill()}return new THREE.CanvasTexture(k)}
 const gloss=new THREE.MeshPhysicalMaterial({color:0xf0b9a0,roughness:.42,clearcoat:.55,clearcoatRoughness:.3,map:raw,bumpMap:bumps(),bumpScale:.025});
 function wrinkle(g,a){const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+a*(Math.sin(x*11+z*7)*Math.sin(y*13+x*5)+.5*Math.sin(z*23+x*17));p.setXYZ(i,x*n,y*n,z*n)}g.computeVertexNormals();return g}
@@ -140,8 +127,4 @@ for(const p of fire){const u=p.userData,l=(t*1.5+u.o)%1;p.visible=on;p.position.
 for(const p of smoke){const u=p.userData,l=(t*.22+u.o)%1;p.visible=on&&V.heat>0;p.position.set(u.x*.8-l,.3+l*2.5,u.z-l);p.scale.setScalar(.4+l*1.2);p.material.opacity=Math.sin(l*Math.PI)*.22}
 R.render(sc,cam)})})();
 ui();
-try{if(firebaseConfig.apiKey){firebase.initializeApp(firebaseConfig);const db=firebase.database(),list=db.ref("players"),me=list.push(),box=$("visits");let online=false,n=0;
-const draw=()=>{box.querySelector("b").textContent=n;box.style.visibility=online&&n?"visible":"hidden"};
-db.ref(".info/connected").on("value",x=>{online=!!x.val();if(online)me.onDisconnect().remove().then(()=>me.set(true));draw()});
-list.on("value",x=>{n=x.numChildren();draw()})}}catch(e){console.error(e)}
 </script></body></html>
